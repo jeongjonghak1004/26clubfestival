@@ -16,6 +16,11 @@
   .cam::after { content:""; position:absolute; width:6px; height:6px; border:2px solid currentColor; border-radius:50%; left:50%; top:50%; transform:translate(-50%,-50%); }
   .hero { background:#fff; border-radius:20px; padding:22px 18px; box-shadow:0 1px 3px rgba(0,0,0,.06); }
   .kicker { color:var(--blue); font-size:13px; font-weight:800; }
+  .herotop { display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; }
+  .clock { font-size:12px; font-weight:700; color:#475569; background:#f1f5f9; border-radius:999px; padding:3px 10px; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .hero p.opennote { margin:8px 0 0; font-size:12px; line-height:1.5; color:#64748b; text-align:center; }
+  .hero p.opennote b { color:var(--blue); }
+  .openbanner { margin:0 0 12px; padding:9px 12px; border-radius:10px; background:#fff7ed; color:#9a3412; font-size:13px; line-height:1.5; }
   .hero h2 { font-size:30px; line-height:1.2; margin:8px 0 10px; color:#111827; letter-spacing:-0.5px; }
   .hero p { color:#4b5368; font-size:15px; line-height:1.6; margin:0; }
   .hero .qrbtn { display:flex; align-items:center; justify-content:center; gap:10px; background:var(--blue); font-size:18px; padding:18px; margin-top:18px; }
@@ -86,6 +91,31 @@
   .list { list-style:none; padding:0; margin:8px 0 0; }
   .list li { padding:10px 0; border-top:1px solid #eef0f5; font-size:14px; display:flex; justify-content:space-between; gap:8px; }
   .list a { color:var(--navy2); font-weight:700; text-decoration:none; }
+  .list li.got { background:var(--okbg); border-radius:8px; padding-left:8px; padding-right:8px; }
+  .list li.got > span:first-child { color:var(--ok); font-weight:800; }
+  .list li.got.ex > span:first-child { color:#c2410c; }
+  .list li.got.ex { background:#fff1e6; }
+  .list li.got.over { background:#f1f5f9; } .list li.got.over > span:first-child { color:#64748b; }
+  .board { margin-top:12px; }
+  .board .big { text-align:center; font-size:15px; font-weight:800; color:var(--navy); }
+  .board .big b { font-size:34px; color:var(--blue); }
+  .board .big b.done { color:var(--ok); }
+  .dots { display:flex; justify-content:center; gap:6px; margin:8px 0 12px; flex-wrap:wrap; }
+  .dots i { width:22px; height:22px; border-radius:50%; border:2px dashed #c5cad8; display:inline-block; }
+  .dots i.on { border:0; background:var(--gold); box-shadow:inset 0 0 0 3px #fff3; }
+  .chips { display:grid; grid-template-columns:repeat(3, 1fr); gap:6px; }
+  .chips span { font-size:12px; line-height:1.3; padding:7px 4px; border-radius:8px; text-align:center; background:#f4f5f9; color:#98a0b3; border:1px solid #e6e8ef; word-break:keep-all; }
+  .chips span.got { background:var(--ok); color:#fff; border-color:var(--ok); font-weight:800; }
+  .chips span.got.ex { background:#ea7a1e; border-color:#ea7a1e; }
+  .chips span.got.over { background:#cbd5e1; border-color:#cbd5e1; color:#334155; }
+  .legend { display:flex; flex-wrap:wrap; gap:4px 12px; font-size:11px; color:#677089; margin:8px 0 0; }
+  .legend i { display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:4px; vertical-align:-1px; }
+  .tbl .btn.small { padding:7px 10px; font-size:13px; }
+  .tbl .btn.small.confirm { background:var(--bad); color:#fff; }
+  .tbl .btn.small:disabled { background:#e6e8ef; color:#98a0b3; }
+  .tbl td.cl { text-align:right; white-space:nowrap; }
+  .tbl .gotx { font-size:12px; font-weight:800; color:var(--navy); }
+  .tbl .gotx small { display:block; font-weight:400; color:#677089; }
   .homelink { display:inline-block; margin-top:10px; color:#fff; font-size:13px; }
   .hidden { display:none !important; }
   .sum { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:8px; margin:12px 0; }
@@ -137,6 +167,7 @@
       <div id="boothTag"></div>
     </div>
     <form class="card" id="stampForm" autocomplete="on">
+      <div class="openbanner hidden" id="openBanner"></div>
       <div class="row">
         <div><label for="sid">학번 (4자리)</label><input id="sid" inputmode="numeric" pattern="\d{4}" maxlength="4" placeholder="1101" required></div>
         <div><label for="sname">이름</label><input id="sname" maxlength="10" placeholder="김문태" required></div>
@@ -154,10 +185,14 @@
   <!-- 안내 화면 (주소에 부스 코드가 없을 때) -->
   <section id="homeView" class="hidden">
     <div class="hero">
-      <div class="kicker">QR 스탬프투어 · 동아리 부스 37곳</div>
+      <div class="herotop">
+        <div class="kicker">QR 스탬프투어 · 동아리 부스 37곳</div>
+        <div class="clock" id="clock" aria-label="현재 시각"></div>
+      </div>
       <h2>부스 QR 찍고<br>후기 남기면 상품이!</h2>
       <p>부스를 체험한 뒤 입구 표찰의 QR을 찍고 학번·이름, 별점, 후기를 남기세요. 인정 스탬프 <b>10개 이상</b>이면 상품을 받아요. (전시 전용 부스는 최대 5개까지 인정)</p>
       <button class="btn qrbtn" type="button" onclick="openScanner()"><span class="cam" aria-hidden="true"></span>카메라로 QR 찍기</button>
+      <p class="opennote" id="openNote"></p>
       <p class="tip">휴대폰 기본 카메라 앱으로 표찰 QR을 찍어도 바로 들어가져요.</p>
       <div class="herolinks">
         <a href="#myCard">내 스탬프 <b id="myChip">확인</b></a>
@@ -226,8 +261,21 @@
         <button class="btn small ghost" id="sortName" onclick="setSort('name')">이름순</button>
         <button class="btn small ghost" onclick="loadList()">새로고침</button>
       </div>
-      <p class="muted" style="margin:6px 0 0">30초마다 자동으로 새로 불러옵니다. 이름을 누르면 위 조회 칸에서 상품 수령을 처리할 수 있어요.</p>
-      <div class="scroll"><table class="tbl"><thead><tr><th>학번</th><th>이름</th><th>참여</th><th>인정</th><th>상태</th></tr></thead><tbody id="listBody"></tbody></table></div>
+      <p class="muted" style="margin:6px 0 0">30초마다 자동으로 새로 불러옵니다. 완주한 학생은 오른쪽 [상품 수령]을 두 번 눌러 처리해요. 이름을 누르면 자세한 기록을 볼 수 있어요.</p>
+      <div class="scroll"><table class="tbl"><thead><tr><th>학번</th><th>이름</th><th>참여</th><th>인정</th><th style="text-align:right">상품 수령</th></tr></thead><tbody id="listBody"></tbody></table></div>
+    </div>
+    <div class="card hidden" id="openCard">
+      <b>QR 인증 시작 시간</b>
+      <p class="muted" id="openStatus" style="margin:6px 0 0"></p>
+      <label for="openInput">시작 시각 (한국시간)</label>
+      <input id="openInput" type="datetime-local">
+      <div class="tools">
+        <button class="btn small" onclick="setOpen('save')">이 시각으로 저장</button>
+        <button class="btn small gold" onclick="setOpen('now')">지금 바로 시작</button>
+        <button class="btn small ghost" onclick="setOpen('reset')">기본값(12/22 오전 10시)</button>
+      </div>
+      <p class="muted" style="margin:6px 0 0">저장하면 학생 화면의 안내와 시계 아래 문구에 3분 안에 반영되고, 서버도 바로 이 시각으로 인증을 막거나 열어요. 테스트 학번 9999는 언제나 인증돼요.</p>
+      <div id="openMsg"></div>
     </div>
     <div class="card hidden" id="connCard">
       <b>Apps Script 연결 상태</b>
@@ -301,6 +349,38 @@ const store = (() => {  // localStorage 를 못 쓰는 환경(일부 미리보�
   catch (e) { return { getItem: k => mem[k] ?? null, setItem: (k, v) => { mem[k] = String(v); }, removeItem: k => { delete mem[k]; } }; }
 })();
 
+/* ---------- 시작 시각과 시계 (한국시간) ---------- */
+const DEFAULT_OPEN_AT = Date.parse("2026-12-22T10:00:00+09:00");  // Code.gs 의 OPEN_AT 과 같게 (서버 응답 전 임시값)
+let OPEN_AT = DEFAULT_OPEN_AT;                                       // 실제 값은 서버에서 받아옵니다 (관리자 화면에서 변경 가능, 0 = 제한 없음)
+const TEST_IDS = ["9999"];                                  // 시작 전 사전 점검용 학번 (Code.gs 의 TEST_IDS 와 같게)
+let clockOffset = 0;                                        // 서버 시각 - 휴대폰 시각 (휴대폰 시계가 틀려도 맞게)
+const nowMs = () => Date.now() + clockOffset;
+const isOpen = () => !OPEN_AT || nowMs() >= OPEN_AT;
+// 한국시간 "12월 22일(화) 오전 10시"
+function openLabel(ms) {
+  const k = new Date(ms + 9 * 36e5), h = k.getUTCHours(), m = k.getUTCMinutes();
+  return `${k.getUTCMonth() + 1}월 ${k.getUTCDate()}일(${"일월화수목금토"[k.getUTCDay()]}) ${h < 12 ? "오전" : "오후"} ${h % 12 || 12}시${m ? " " + m + "분" : ""}`;
+}
+// datetime-local 값(한국시간) <-> ms
+const toKstInput = ms => new Date(ms + 9 * 36e5).toISOString().slice(0, 16);
+const fromKstInput = v => Date.parse(v + ":00+09:00");
+const clockFmt = new Intl.DateTimeFormat("ko-KR", { timeZone: "Asia/Seoul", month: "numeric", day: "numeric", weekday: "short", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false });
+function tickClock() {
+  const parts = {}; clockFmt.formatToParts(new Date(nowMs())).forEach(x => parts[x.type] = x.value);
+  $("clock").textContent = `🕒 ${parts.month}/${parts.day}(${parts.weekday}) ${parts.hour}:${parts.minute}:${parts.second}`;
+  let note;
+  if (isOpen()) note = "<b>지금 QR 인증 가능해요.</b> 부스를 체험하고 QR을 찍어 주세요.";
+  else {
+    const left = OPEN_AT - nowMs(), d = Math.floor(left / 864e5), h = Math.floor(left % 864e5 / 36e5), m = Math.ceil(left % 36e5 / 6e4);
+    const txt = d > 0 ? `${d}일 ${h}시간` : h > 0 ? `${h}시간 ${m}분` : `${m}분`;
+    note = `QR 인증은 <b>${openLabel(OPEN_AT)}</b>부터 열려요. (${txt} 남음)`;
+  }
+  if ($("openNote").innerHTML !== note) $("openNote").innerHTML = note;
+  $("openBanner").classList.toggle("hidden", isOpen());
+  if (!isOpen()) { const bn = `스탬프 인증은 <b>${openLabel(OPEN_AT)}</b>부터 열려요. 그 전에는 제출해도 저장되지 않아요.`; if ($("openBanner").innerHTML !== bn) $("openBanner").innerHTML = bn; }
+  if (adminKey && !$("adminView").classList.contains("hidden")) renderOpenStatus();
+}
+
 let currentQS = location.search;  // 화면 전환은 주소를 바꾸지 않고 내부에서 처리합니다
 function go(qs) { currentQS = qs; route(); }
 
@@ -358,6 +438,7 @@ $("stampForm").addEventListener("submit", async e => {
     if (r.status === "success" || r.status === "duplicate") {
       store.setItem("sid", payload.studentId); store.setItem("sname", payload.studentName);
       store.setItem("lastStamps", String(r.stamps));
+      saveCodes((store.getItem("codesSid") === payload.studentId ? myCodes() : []).concat(payload.booth), payload.studentId);
     }
     box.innerHTML = resultHtml(r);
     if (r.status === "success") $("comment").value = "";
@@ -385,6 +466,19 @@ function resultHtml(r) {
 }
 
 /* ======================= 안내 화면 ======================= */
+/* 다녀온 부스 표시 */
+function myCodes() { try { return JSON.parse(store.getItem("myCodes") || "[]"); } catch (e) { return []; } }
+function saveCodes(codes, sid) { store.setItem("codesSid", sid); store.setItem("myCodes", JSON.stringify(codes.filter((c, i) => byCode[c] && codes.indexOf(c) === i))); }
+// 방문 순서대로 전시 부스 앞의 EXHIBIT_CAP 곳만 인정, 그 뒤는 '기록만'
+function codeState(codes) {
+  const st = {}; let ex = 0;
+  codes.forEach(c => { if (!byCode[c] || st[c]) return; if (byCode[c].exhibit) { ex++; st[c] = ex <= EXHIBIT_CAP ? "got ex" : "got ex over"; } else st[c] = "got"; });
+  return st;
+}
+function renderBoothList() {
+  const st = codeState(myCodes());
+  $("boothList").innerHTML = BOOTHS.map(b => `<li class="${st[b.code] || ""}"><span>${st[b.code] ? "✓ " : ""}${esc(b.name)}</span><span class="muted">${b.exhibit ? "전시 · " : ""}${esc(b.place)}</span></li>`).join("");
+}
 function showHome() {
   $("goalText").textContent = GOAL;
   $("rewardText").textContent = REWARD_PLACE + "에서 수령";
@@ -395,7 +489,7 @@ function showHome() {
   $("capText").textContent = EXHIBIT_CAP;
   if (!$("mySid").value) $("mySid").value = store.getItem("sid") || "";
   if (!$("myName").value) $("myName").value = store.getItem("sname") || "";
-  $("boothList").innerHTML = BOOTHS.map(b => `<li><span>${esc(b.name)}</span><span class="muted">${b.exhibit ? "전시 · " : ""}${esc(b.place)}</span></li>`).join("");
+  renderBoothList();
 }
 
 /* 내 스탬프 확인 */
@@ -409,14 +503,21 @@ $("myCard").addEventListener("submit", async e => {
     if (r.status === "success") {
       store.setItem("sid", id); store.setItem("sname", name); store.setItem("lastStamps", String(r.stamps));
       $("myChip").textContent = `(${r.stamps}/${GOAL})`;
-      const pct = Math.min(100, Math.round(r.stamps / GOAL * 100));
+      const byName = {}; BOOTHS.forEach(b => byName[b.name.replace(/\s+/g, "")] = b.code);
+      const codes = (r.codes || (r.clubs || []).map(n => byName[String(n).replace(/\s+/g, "")])).map(c => String(c || "").toUpperCase());
+      saveCodes(codes, id); renderBoothList();
+      const st = codeState(codes);
       const tail = r.claimedAt ? `<b>상품 수령 완료</b> (${esc(r.claimedAt)})`
         : r.completed ? `<b>완주 성공!</b><br>${esc(REWARD_PLACE)}에 이 화면을 보여 주세요.`
-        : `완주까지 인정 스탬프 ${GOAL - r.stamps}개 남았어요.`;
-      box.innerHTML = `<div class="msg ${r.completed ? "ok" : "warn"}">
-        <div class="stat"><div>참여한 부스<b>${r.visits}곳</b></div><div>인정 스탬프<b>${r.stamps} / ${GOAL}</b></div><div>전시 인정<b>${Math.min(r.exhibit, EXHIBIT_CAP)} / ${EXHIBIT_CAP}</b></div></div>
-        <div class="bar"><i style="width:${pct}%"></i></div>${tail}
-        <p style="margin:8px 0 0;font-size:13px">다녀온 부스: ${r.clubs.map(esc).join(" · ")}</p></div>`;
+        : `완주까지 인정 스탬프 <b>${GOAL - r.stamps}개</b> 남았어요.`;
+      const dots = Array.from({ length: GOAL }, (_, i) => `<i class="${i < r.stamps ? "on" : ""}"></i>`).join("");
+      box.innerHTML = `<div class="board">
+        <div class="big">${esc(name)} 님의 인정 스탬프 <b class="${r.completed ? "done" : ""}">${r.stamps}</b> / ${GOAL}개</div>
+        <div class="dots" aria-hidden="true">${dots}</div>
+        <div class="msg ${r.completed ? "ok" : "warn"}" style="margin:0 0 12px">${tail}<br><span style="font-size:13px">참여한 부스 ${r.visits}곳 · 전시 인정 ${Math.min(r.exhibit, EXHIBIT_CAP)} / ${EXHIBIT_CAP}곳</span></div>
+        <div class="chips">${BOOTHS.map(b => `<span class="${st[b.code] || ""}">${st[b.code] ? "✓ " : ""}${esc(b.name)}</span>`).join("")}</div>
+        <div class="legend"><span><i style="background:var(--ok)"></i>체험 부스 인정</span><span><i style="background:#ea7a1e"></i>전시 부스 인정</span><span><i style="background:#cbd5e1"></i>전시 5곳 초과(기록만)</span><span><i style="background:#f4f5f9;border:1px solid #d9dce6"></i>아직 안 감</span></div>
+      </div>`;
     } else {
       box.innerHTML = `<div class="msg ${r.status === "none" ? "warn" : "bad"}">${esc(r.message || "확인하지 못했어요.")}</div>`;
     }
@@ -440,14 +541,51 @@ async function login() {
 
 function showAdmin() {
   $("loginCard").classList.toggle("hidden", !!adminKey);
-  ["searchCard", "listCard", "connCard"].forEach(id => $(id).classList.toggle("hidden", !adminKey));
+  ["openCard", "searchCard", "listCard", "connCard"].forEach(id => $(id).classList.toggle("hidden", !adminKey));
   clearInterval(listTimer);
   if (adminKey) {
     $("connText").textContent = "연결됨: " + SCRIPT_URL.replace(/^(.{45}).*(.{10})$/, "$1…$2");
     loadList();
+    syncServer().then(() => { if (OPEN_AT) $("openInput").value = toKstInput(OPEN_AT); renderOpenStatus(); });
     listTimer = setInterval(() => { if (!document.hidden && !$("adminView").classList.contains("hidden")) loadList(); }, 30000);
   }
 }
+/* 인증 시작 시간 */
+function renderOpenStatus() {
+  const t = !OPEN_AT ? "시작 시간 제한 없음 (지금 인증 가능)"
+    : isOpen() ? `${openLabel(OPEN_AT)}부터 인증 중 (지금 인증 가능)`
+    : `${openLabel(OPEN_AT)}에 시작 예정 (아직 인증 안 됨)`;
+  const h = `현재 설정: <b style="color:${isOpen() ? "var(--ok)" : "var(--warn)"}">${t}</b>`;
+  if ($("openStatus").innerHTML !== h) $("openStatus").innerHTML = h;
+}
+async function setOpen(kind) {
+  let body = { action: "setopen", key: adminKey };
+  if (kind === "reset") body.reset = true;
+  else if (kind === "now") {
+    if (!confirmOnce("now")) return;
+    body.openAt = nowMs() - 1000;
+  } else {
+    const ms = fromKstInput($("openInput").value);
+    if (!ms) { $("openMsg").innerHTML = `<div class="msg bad">시작 시각을 골라 주세요.</div>`; return; }
+    body.openAt = ms;
+  }
+  $("openMsg").innerHTML = `<p class="muted">저장 중...</p>`;
+  const r = await api("POST", body).catch(() => ({ status: "error", message: "전송하지 못했어요." }));
+  if (r.status === "denied") { logout(); return; }
+  if (r.status !== "success") { $("openMsg").innerHTML = `<div class="msg bad">${esc(r.message || "저장하지 못했어요.")}</div>`; return; }
+  applyServer(r);
+  if (OPEN_AT) $("openInput").value = toKstInput(OPEN_AT);
+  $("openMsg").innerHTML = `<div class="msg ok">저장했어요. ${isOpen() ? "지금부터 인증할 수 있어요." : esc(openLabel(OPEN_AT)) + "부터 인증이 열려요."}</div>`;
+}
+// '지금 바로 시작'은 실수 방지를 위해 4초 안에 한 번 더 눌러야 실행
+let confirmKey = "", confirmTimer = null;
+function confirmOnce(k) {
+  if (confirmKey === k) { confirmKey = ""; clearTimeout(confirmTimer); return true; }
+  confirmKey = k; $("openMsg").innerHTML = `<div class="msg warn">한 번 더 누르면 지금 바로 인증이 열려요.</div>`;
+  clearTimeout(confirmTimer); confirmTimer = setTimeout(() => { confirmKey = ""; $("openMsg").innerHTML = ""; }, 4000);
+  return false;
+}
+
 function logout() {
   adminKey = "";
   try { sessionStorage.removeItem("adminKey"); } catch (e) {}
@@ -479,8 +617,13 @@ function renderList() {
     ? a.studentName.localeCompare(b.studentName, "ko") || a.studentId.localeCompare(b.studentId)
     : a.studentId.localeCompare(b.studentId));
   $("listBody").innerHTML = rows.length ? rows.map(s => {
-    const st = s.claimedAt ? `<span class="st got">수령</span>` : s.completed ? `<span class="st ok">완주</span>` : `<span class="st ing">${GOAL - s.stamps}개 남음</span>`;
-    return `<tr class="${s.completed ? "done" : ""}"><td>${esc(s.studentId)}</td><td><a href="#" data-id="${esc(s.studentId)}">${esc(s.studentName)}</a></td><td class="n">${s.visits}</td><td class="n">${s.stamps}</td><td>${st}</td></tr>`;
+    const id = esc(s.studentId);
+    const cl = s.claimedAt
+      ? `<span class="gotx">✓ 수령 완료<small>${esc(s.claimedAt)}</small></span><button class="linkbtn" data-label="취소" onclick="claimClick('unclaim','${id}',this)">취소</button>`
+      : s.completed
+      ? `<button class="btn small gold" data-label="상품 수령" onclick="claimClick('claim','${id}',this)">상품 수령</button>`
+      : `<button class="btn small" disabled title="완주 전">${GOAL - s.stamps}개 남음</button>`;
+    return `<tr class="${s.completed ? "done" : ""}"><td>${id}</td><td><a href="#" data-id="${id}">${esc(s.studentName)}</a></td><td class="n">${s.visits}</td><td class="n">${s.stamps}</td><td class="cl">${cl}</td></tr>`;
   }).join("") : `<tr><td colspan="5" class="muted">아직 참여한 학생이 없어요.</td></tr>`;
 }
 $("listBody").addEventListener("click", e => {
@@ -525,8 +668,11 @@ async function claimClick(action, studentId, btn) {
   }
   btn.disabled = true; btn.textContent = "처리 중...";
   const r = await api("POST", { action: action, key: adminKey, studentId: studentId }).catch(() => ({ status: "error", message: "전송하지 못했어요." }));
-  if (r.status !== "success") { alertBox(r.message); }
-  doSearch(); loadList();
+  const inList = !!btn.closest("#listBody");
+  if (r.status !== "success" && !inList) alertBox(r.message);
+  if ($("q").value.trim()) doSearch();
+  await loadList();
+  if (r.status !== "success" && inList) $("listTime").innerHTML = `<span style="color:var(--bad)">${esc(r.message || "처리하지 못했어요")}</span>`;
 }
 function alertBox(m) { $("results").insertAdjacentHTML("afterbegin", `<div class="msg bad">${esc(m || "오류")}</div>`); }
 
@@ -615,6 +761,21 @@ if (!CONNECTED) {
   $("configAlert").classList.remove("hidden");
 }
 route();
+tickClock(); setInterval(tickClock, 1000);
+// 서버에서 현재 시각과 인증 시작 시각을 받아옵니다 (관리자가 바꾼 시작 시각이 3분 안에 모든 화면에 반영)
+function syncServer() {
+  if (!CONNECTED) return Promise.resolve();
+  return api("GET", {}).then(applyServer).catch(() => {});
+}
+function applyServer(r) {
+  if (!r) return;
+  if (r.serverTime) clockOffset = Number(r.serverTime) - Date.now();
+  if (typeof r.openAt === "number") OPEN_AT = r.openAt;
+  tickClock();
+}
+syncServer();
+setInterval(() => { if (!document.hidden) syncServer(); }, 180000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) syncServer(); });
 </script>
 </body>
 </html>
