@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>부스별 QR코드 (인쇄용)</title>
+<style>
+  body { font-family:-apple-system,"Malgun Gothic","Noto Sans KR",sans-serif; margin:20px; color:#1d2233; }
+  .grid { display:grid; grid-template-columns:repeat(4, 1fr); gap:14px; }
+  .item { border:1px solid #d9dce6; border-radius:10px; padding:10px; text-align:center; break-inside:avoid; }
+  .item img { width:100%; max-width:200px; }
+  .item b { display:block; font-size:15px; margin-top:4px; }
+  .item small { color:#677089; word-break:break-all; font-size:10px; }
+  .top { margin-bottom:16px; }
+  input { width:420px; max-width:100%; padding:8px; font-size:14px; }
+  @media print { .top { display:none; } }
+</style>
+</head>
+<body>
+<div class="top">
+  <h2>부스별 QR코드</h2>
+  <p>스탬프 페이지 주소: <input id="base"> <button onclick="draw()">다시 만들기</button></p>
+  <p>이미지를 오른쪽 클릭해 저장하면 표찰 PPT에 붙일 수 있고, Ctrl+P로 한 번에 인쇄할 수도 있습니다. 담당자 조회 QR은 맨 끝에 있습니다.</p>
+</div>
+<div class="grid" id="grid"></div>
+<script>
+const BOOTHS = [
+  {"code": "S8GC", "name": "AI 만들러", "place": "디지로그ON실(3층)", "prog": "아두이노로 만드는 피지컬 컴퓨팅, DIY수상보트 만들기", "exhibit": false},
+  {"code": "TGST", "name": "AI 알고리즘", "place": "창의융합 AI실(2층)", "prog": "로보틱스 챌린지 미션 도전하기, 10분만에 완성하는 바이브코딩, AI를 이겨라 오목, 바둑", "exhibit": false},
+  {"code": "UEXP", "name": "건축학개론", "place": "B동 103(교직원협의회실)", "prog": "다빈치 다리 만들기, 건축물 미니어처 조립하기", "exhibit": false},
+  {"code": "D6YF", "name": "공학연구소", "place": "B동 206(화학실)", "prog": "태양광을 이용한 친환경 자동차 만들기", "exhibit": false},
+  {"code": "M5W3", "name": "교지편집, 나도작가", "place": "B동 5층 천년의 날개", "prog": "동아리 포트폴리오 전시", "exhibit": true},
+  {"code": "FYSH", "name": "글로벌 이슈 탐사대", "place": "세종반 학습카페", "prog": "동아리 포트폴리오 전시", "exhibit": true},
+  {"code": "ZC5B", "name": "날개 서포터즈", "place": "별관동 3-5 교실", "prog": "펜토미노 키캡 만들기", "exhibit": false},
+  {"code": "Q4DH", "name": "날개 아카데미", "place": "학생자치회 협의회실", "prog": "동아리 포트폴리오 전시", "exhibit": true},
+  {"code": "WF8D", "name": "뉴턴", "place": "별관동 3-4 교실", "prog": "빛과 색의 조합(목판) 체험", "exhibit": false},
+  {"code": "25FX", "name": "둘로스", "place": "대회의실", "prog": "둘로스 찬양예배(30분)", "exhibit": false},
+  {"code": "3X9S", "name": "날개밴드", "place": "대회의실", "prog": "밴드 공연(25분)", "exhibit": false},
+  {"code": "5627", "name": "또래상담", "place": "Wee클래스(상담실)", "prog": "마음약국, 스트레스 검사 및 마음처방, 오르골 만들기", "exhibit": false},
+  {"code": "M66J", "name": "맘마미아", "place": "B동 2-7 교실 / 대회의실", "prog": "연극 <겨울왕국> / 페이스페인팅, 싱가포르 교류활동 부스 동시 운영", "exhibit": false},
+  {"code": "2967", "name": "문우회", "place": "B동 1-4 교실", "prog": "싱잉볼 듣기, 마음 필사, high 차이나 - 세계국기 만들기", "exhibit": false},
+  {"code": "DCXA", "name": "문타임즈", "place": "별관동 3-3 교실", "prog": "동아리 포트폴리오 전시", "exhibit": true},
+  {"code": "V3AB", "name": "미술이 술술", "place": "미술실", "prog": "동아리 포트폴리오 전시", "exhibit": true},
+  {"code": "ATDV", "name": "발디딤", "place": "B동 1-1 교실", "prog": "동아리 포트폴리오 전시", "exhibit": true},
+  {"code": "D2CU", "name": "법대로 합시다", "place": "별관동 3-1 교실", "prog": "평화의 리본 만들기(양말목 공예)", "exhibit": false},
+  {"code": "TSQ9", "name": "북리더스", "place": "도서관 2층", "prog": "크리스마스와 함께하는 북아트 체험", "exhibit": false},
+  {"code": "6ZHP", "name": "생명과학탐구반", "place": "B동 204(생물실)", "prog": "ABO LAB: 나의 혈액형을 찾아라 & 혈액주스, BIO FOOD LAB: 갯벌해양생태계", "exhibit": false},
+  {"code": "97G9", "name": "수학 괴짜", "place": "태랑칸 4층", "prog": "슈링클스 열쇠고리 만들기", "exhibit": false},
+  {"code": "YQVU", "name": "심신정비소", "place": "보건실", "prog": "요가 아사나 수련, 응급처치 실기 연습, 여성용품 포장 봉사활동", "exhibit": false},
+  {"code": "BCBF", "name": "아카이브", "place": "B동 2-4 교실", "prog": "영산강 지퍼백 키링, 문태 바람개비, 유네스코 무드등 만들기", "exhibit": false},
+  {"code": "AB78", "name": "온:세계 프로젝트", "place": "B동 1-5 교실", "prog": "병뚜껑 키링 만들기", "exhibit": false},
+  {"code": "Z8TT", "name": "온에어(방송부)", "place": "C동 3층 공용학습실", "prog": "문태 사진관(사진 촬영 및 인화), 산타와 함께하는 팩트체크 OX 퀴즈", "exhibit": false},
+  {"code": "8KFT", "name": "요리킹조리킹", "place": "별관동 1층(3.1 사랑방)", "prog": "햄버거", "exhibit": false},
+  {"code": "S83X", "name": "웹소설 창작", "place": "별관동 3-6 교실", "prog": "웹소설 문집, 국어과 시화전", "exhibit": true},
+  {"code": "W22R", "name": "지구방위대", "place": "지구과학실", "prog": "크리스마스 양초 & 클리커 만들기", "exhibit": false},
+  {"code": "D2CB", "name": "철학대전", "place": "B동 2-3 교실", "prog": "동아리 포트폴리오 전시", "exhibit": true},
+  {"code": "897T", "name": "체험수학", "place": "B동 1-7 교실", "prog": "수학렌즈 프로젝트 활동 전시, 슈링클스 열쇠고리 만들기", "exhibit": false},
+  {"code": "22AS", "name": "페어플레이", "place": "운동장", "prog": "슈팅 챌린지", "exhibit": false},
+  {"code": "ARRP", "name": "페이퍼랩", "place": "별관동 1층", "prog": "크리스마스 무드등 만들기, 카페(음료)", "exhibit": false},
+  {"code": "3ECP", "name": "하이큐", "place": "3층 홈베이스(남)", "prog": "동아리 포트폴리오 전시", "exhibit": true},
+  {"code": "WRPC", "name": "함께빛나는교육", "place": "B동 2-5 교실", "prog": "PROJECT: KNOWLEDGE(교육 방탈출 게임)", "exhibit": false},
+  {"code": "GYAQ", "name": "수학 체험전", "place": "4층 홈베이스(남)", "prog": "수학 체험", "exhibit": false},
+  {"code": "CYFP", "name": "학부모회", "place": "별관동 1층", "prog": "떡볶이, 어묵, 전", "exhibit": false},
+  {"code": "3G9A", "name": "창의체험부", "place": "별관동 1층", "prog": "희망카드 작성, 인생네컷 / 컵라면 / 미션 상품 뽑기", "exhibit": false}
+];
+const base = document.getElementById("base");
+// 이 페이지가 있는 폴더 주소 (Vercel의 /qr, /qr.html, GitHub Pages 모두 대응)
+base.value = new URL(".", location.href).href;
+function qr(url) { return "https://api.qrserver.com/v1/create-qr-code/?size=400x400&margin=10&data=" + encodeURIComponent(url); }
+function draw() {
+  let b = base.value.trim();
+  if (b && !b.endsWith("/")) b += "/";
+  const items = BOOTHS.map(x => ({ name: x.name, url: b + "?b=" + x.code }));
+  items.push({ name: "담당자 완주 조회", url: b + "?mode=admin" });
+  document.getElementById("grid").innerHTML = items.map(i =>
+    `<div class="item"><img src="${qr(i.url)}" alt="${i.name} QR"><b>${i.name}</b><small>${i.url}</small></div>`).join("");
+}
+draw();
+</script>
+</body>
+</html>
