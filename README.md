@@ -68,14 +68,15 @@ Code.gs를 고친 뒤에는 [배포] → [배포 관리] → 연필 아이콘 �
 
 ### 2. index.html에 Apps Script 연결
 
-`index.html` 위쪽의 아래 한 줄에 웹 앱 URL을 넣습니다.
+`index.html` 위쪽의 `SCRIPT_URL`에 웹 앱 URL이 들어 있습니다. 현재 연결된 웹 앱:
 
 ```js
-const SCRIPT_URL = "https://script.google.com/macros/s/.../exec";
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxEIf-iKfw1LbMYSXQIDmQpyAv0qgGrkFI02nWRtoZrrpXTHS0lufoYTLX0LErQqGQXBA/exec";
 ```
 
-- 비워 두면 시뮬레이션 모드(브라우저에만 저장, 관리자 비밀번호 `demo`)로 동작합니다.
-- 배포 주소에서 비어 있거나 `/exec`로 끝나지 않으면 화면 위에 빨간 경고가 뜹니다.
+Apps Script에서 **새 배포**를 만들면 URL이 바뀌므로 이 줄도 바꿔야 합니다. 배포 관리에서 **새 버전**으로 고치면 URL이 그대로라 바꿀 필요가 없습니다.
+
+- 비어 있거나 `/exec`로 끝나지 않으면 화면 위에 빨간 경고가 뜨고, 스탬프가 저장되지 않습니다.
 - 관리자 화면 맨 아래에서 연결 상태를 확인할 수 있습니다.
 
 ### 3. 깃허브와 Vercel 배포
