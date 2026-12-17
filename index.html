@@ -274,7 +274,7 @@
         <button class="btn small gold" onclick="setOpen('now')">지금 바로 시작</button>
         <button class="btn small ghost" onclick="setOpen('reset')">기본값(12/22 오전 10시)</button>
       </div>
-      <p class="muted" style="margin:6px 0 0">저장하면 학생 화면의 안내 문구에 1분 안에(새로 열면 바로) 반영되고, 서버도 바로 이 시각으로 인증을 막거나 열어요. 테스트 학번 9999는 언제나 인증돼요.</p>
+      <p class="muted" style="margin:6px 0 0">저장하면 학생 화면의 안내 문구에 20초 안에(새로 열면 바로) 반영되고, 서버도 바로 이 시각으로 인증을 막거나 열어요. 테스트 학번 9999는 언제나 인증돼요.</p>
       <div id="openMsg"></div>
     </div>
     <div class="card hidden" id="connCard">
@@ -784,9 +784,9 @@ function applyServer(r) {
   if (typeof r.openAt === "number") OPEN_AT = r.openAt;
   tickClock();
 }
-// 시작 전에는 1분마다, 시작 후에는 5분마다 확인 (접속이 많을 때 서버 부담을 줄이기 위해)
+// 시작 전에는 20초마다, 시작 후에는 5분마다 확인 (접속이 많을 때 서버 부담을 줄이기 위해)
 (function loop() {
-  (document.hidden ? Promise.resolve() : syncServer()).finally(() => setTimeout(loop, isOpen() ? 300000 : 60000));
+  (document.hidden ? Promise.resolve() : syncServer()).finally(() => setTimeout(loop, isOpen() ? 300000 : 20000));
 })();
 document.addEventListener("visibilitychange", () => { if (!document.hidden) syncServer(); });
 </script>
