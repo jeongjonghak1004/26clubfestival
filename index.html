@@ -5,10 +5,44 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>2026 문태 동아리 발표회 스탬프투어</title>
 <style>
-  :root { --navy:#1e2a5a; --navy2:#2d3b78; --gold:#e0a526; --bg:#f4f5f9; --line:#d9dce6; --ok:#0f7b52; --okbg:#e7f6ef; --warn:#8a5a00; --warnbg:#fff5e0; --bad:#b42318; }
+  :root { --navy:#1e2a5a; --navy2:#2d3b78; --gold:#e0a526; --bg:#f4f5f9; --line:#d9dce6; --ok:#0f7b52; --okbg:#e7f6ef; --warn:#8a5a00; --warnbg:#fff5e0; --bad:#b42318; --blue:#1f5eff; }
   * { box-sizing:border-box; }
   body { margin:0; font-family:-apple-system,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif; background:var(--bg); color:#1d2233; }
   .wrap { max-width:460px; margin:0 auto; padding:16px; }
+  .topbar { position:sticky; top:0; z-index:5; display:flex; justify-content:space-between; align-items:center; gap:10px; padding:10px 16px; background:#fff; border-bottom:1px solid var(--line); }
+  .brand { font-weight:800; color:var(--navy); text-decoration:none; font-size:16px; }
+  .qrpill { display:inline-flex; align-items:center; gap:6px; background:var(--blue); color:#fff; border:0; border-radius:10px; padding:10px 14px; font-size:14px; font-weight:800; cursor:pointer; font-family:inherit; }
+  .cam { width:18px; height:14px; border:2px solid currentColor; border-radius:4px; position:relative; display:inline-block; }
+  .cam::after { content:""; position:absolute; width:6px; height:6px; border:2px solid currentColor; border-radius:50%; left:50%; top:50%; transform:translate(-50%,-50%); }
+  .hero { background:#fff; border-radius:20px; padding:22px 18px; box-shadow:0 1px 3px rgba(0,0,0,.06); }
+  .kicker { color:var(--blue); font-size:13px; font-weight:800; }
+  .hero h2 { font-size:30px; line-height:1.2; margin:8px 0 10px; color:#111827; letter-spacing:-0.5px; }
+  .hero p { color:#4b5368; font-size:15px; line-height:1.6; margin:0; }
+  .hero .qrbtn { display:flex; align-items:center; justify-content:center; gap:10px; background:var(--blue); font-size:18px; padding:18px; margin-top:18px; }
+  .hero .tip { font-size:13px; color:#677089; text-align:center; margin-top:8px; }
+  .herolinks { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:12px; }
+  .herolinks a { display:block; text-align:center; padding:13px; border:1px solid var(--line); border-radius:12px; color:#1d2233; text-decoration:none; font-weight:700; font-size:15px; }
+  .herolinks a b { color:var(--blue); }
+  .tiles { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:14px; }
+  .tiles div { background:#fff; border-radius:16px; padding:14px; box-shadow:0 1px 3px rgba(0,0,0,.06); }
+  .tiles span { font-size:12px; color:#677089; }
+  .tiles b { display:block; font-size:24px; margin:4px 0 2px; color:#111827; }
+  .tiles b span { font-size:inherit; color:inherit; }
+  .tiles .c1 { color:var(--blue); } .tiles .c2 { color:#d9730d; } .tiles .c3 { color:var(--ok); }
+  .tiles small { font-size:12px; color:#677089; }
+  .sec { font-size:17px; }
+  .steps { list-style:none; padding:0; margin:12px 0 0; display:grid; gap:10px; }
+  .steps li { background:#f7f8fb; border:1px solid #e6e8f0; border-radius:14px; padding:14px; }
+  .steps em { font-style:normal; color:var(--blue); font-size:12px; font-weight:800; }
+  .steps b { display:block; margin:4px 0; }
+  .steps span { font-size:13px; color:#4b5368; line-height:1.55; }
+  .adminlink { text-align:center; margin:22px 0 10px; }
+  .adminlink a { color:var(--blue); font-weight:700; font-size:14px; text-decoration:none; }
+  .scanner { position:fixed; inset:0; z-index:20; background:rgba(10,14,30,.94); display:flex; flex-direction:column; align-items:center; justify-content:center; padding:20px; gap:14px; color:#fff; text-align:center; }
+  .scanner .btn { max-width:320px; background:#fff; color:var(--navy); }
+  .scanbox { position:relative; width:min(84vw, 360px); aspect-ratio:1; border-radius:18px; overflow:hidden; background:#000; }
+  .scanbox video { width:100%; height:100%; object-fit:cover; }
+  .frame { position:absolute; inset:14%; border:3px solid #fff; border-radius:16px; box-shadow:0 0 0 999px rgba(0,0,0,.35); }
   header { background:var(--navy); color:#fff; border-radius:18px; padding:18px; text-align:center; }
   header small { color:#c8cdf0; font-size:12px; }
   header h1 { margin:4px 0 0; font-size:20px; }
@@ -52,7 +86,8 @@
   .list { list-style:none; padding:0; margin:8px 0 0; }
   .list li { padding:10px 0; border-top:1px solid #eef0f5; font-size:14px; display:flex; justify-content:space-between; gap:8px; }
   .list a { color:var(--navy2); font-weight:700; text-decoration:none; }
-  .hidden { display:none; }
+  .homelink { display:inline-block; margin-top:10px; color:#fff; font-size:13px; }
+  .hidden { display:none !important; }
   .sum { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:8px; margin:12px 0; }
   .sum div { background:#f4f5f9; border-radius:12px; padding:10px; text-align:center; font-size:12px; color:#677089; }
   .sum b { display:block; font-size:22px; color:var(--navy); }
@@ -73,11 +108,24 @@
 </style>
 </head>
 <body>
+<div class="topbar">
+  <a class="brand" href="./">2026 문태 동아리 발표회</a>
+  <button class="qrpill" type="button" onclick="openScanner()"><span class="cam" aria-hidden="true"></span>QR 찍기</button>
+</div>
+<div class="scanner hidden" id="scanner" role="dialog" aria-label="QR 스캔">
+  <div class="scanbox">
+    <video id="scanVideo" playsinline muted></video>
+    <div class="frame" aria-hidden="true"></div>
+  </div>
+  <p id="scanMsg">부스 표찰의 QR코드를 네모 안에 맞춰 주세요.</p>
+  <button class="btn" type="button" onclick="closeScanner()">닫기</button>
+</div>
 <div class="wrap">
   <header>
     <small>생명을 품고 하나되어 일어나 빛을 발하라</small>
     <h1>2026 문태 동아리 발표회 스탬프투어</h1>
     <div id="configAlert" class="alert hidden"></div>
+    <a id="homeLink" class="homelink hidden" href="./">← 처음 화면</a>
   </header>
 
   <!-- 학생 인증 화면 (?b=부스코드) -->
@@ -105,19 +153,51 @@
 
   <!-- 안내 화면 (주소에 부스 코드가 없을 때) -->
   <section id="homeView" class="hidden">
+    <div class="hero">
+      <div class="kicker">QR 스탬프투어 · 동아리 부스 37곳</div>
+      <h2>부스 QR 찍고<br>후기 남기면 상품이!</h2>
+      <p>부스를 체험한 뒤 입구 표찰의 QR을 찍고 학번·이름, 별점, 후기를 남기세요. 인정 스탬프 <b>10개 이상</b>이면 상품을 받아요. (전시 전용 부스는 최대 5개까지 인정)</p>
+      <button class="btn qrbtn" type="button" onclick="openScanner()"><span class="cam" aria-hidden="true"></span>카메라로 QR 찍기</button>
+      <p class="tip">휴대폰 기본 카메라 앱으로 표찰 QR을 찍어도 바로 들어가져요.</p>
+      <div class="herolinks">
+        <a href="#myCard">내 스탬프 <b id="myChip">확인</b></a>
+        <a href="#boothCard">부스 목록</a>
+      </div>
+    </div>
+
+    <div class="tiles">
+      <div><span>전체 부스</span><b id="tAll">37개</b><small>부스별 고유 QR</small></div>
+      <div><span>체험·공연·먹거리</span><b class="c1" id="tAct">28개</b><small>제한 없이 모두 인정</small></div>
+      <div><span>전시 전용 부스</span><b class="c2" id="tEx">9개</b><small>최대 <span id="capText">5</span>개까지 인정</small></div>
+      <div><span>상품 수령 기준</span><b class="c3"><span id="goalText">10</span>개 이상</b><small id="rewardText"></small></div>
+    </div>
+
     <div class="card">
-      <b>참여 방법</b>
-      <ol class="muted" style="padding-left:18px;line-height:1.7">
-        <li>부스를 체험한 뒤 입구 표찰의 QR코드를 찍어요.</li>
-        <li>학번, 이름, 별점, 한 줄 느낀점을 남기면 스탬프 1개!</li>
-        <li>인정 스탬프 <b id="goalText">10</b>개를 채우면 <b id="rewardText"></b>에서 상품 뽑기에 참여할 수 있어요.</li>
-        <li>전시만 하는 부스는 <b id="capText">5</b>곳까지만 스탬프로 인정돼요. 체험·공연·먹거리 부스도 꼭 들러 주세요.</li>
+      <b class="sec">참여 방법</b>
+      <ol class="steps">
+        <li><em>01</em><b>카메라로 QR 찍기</b><span>위의 [카메라로 QR 찍기]를 누르거나 휴대폰 카메라로 부스 표찰의 QR을 찍어 그 부스 화면에 들어가요.</span></li>
+        <li><em>02</em><b>학번·이름, 별점, 후기 작성</b><span>학번 4자리와 이름을 쓰고 별점(6~10점)과 체험 후기를 남기면 스탬프가 1개 쌓여요.</span></li>
+        <li><em>03</em><b>10개 달성 후 상품 수령</b><span>인정 스탬프 10개가 되면 완주 화면을 상품 배부처에 보여 주고 상품을 받아요.</span></li>
       </ol>
     </div>
-    <div class="card">
-      <b>부스 목록</b>
+
+    <form class="card" id="myCard" autocomplete="on">
+      <b class="sec">내 스탬프 확인</b>
+      <div class="row">
+        <div><label for="mySid">학번 (4자리)</label><input id="mySid" inputmode="numeric" pattern="\d{4}" maxlength="4" placeholder="1101" required></div>
+        <div><label for="myName">이름</label><input id="myName" maxlength="10" placeholder="김문태" required></div>
+      </div>
+      <button class="btn" id="myBtn" type="submit">내 스탬프 보기</button>
+      <div id="myResult"></div>
+    </form>
+
+    <div class="card" id="boothCard">
+      <b class="sec">부스 목록</b>
+      <p class="muted" style="margin:4px 0 0">전시 표시가 있는 부스는 전시 전용이라 5곳까지만 인정돼요.</p>
       <ul class="list" id="boothList"></ul>
     </div>
+
+    <p class="adminlink"><a href="./?mode=admin">운영진 관리자 모드 들어가기 →</a></p>
   </section>
 
   <!-- 담당자 화면 (?mode=admin) -->
@@ -277,6 +357,7 @@ $("stampForm").addEventListener("submit", async e => {
     const r = await api("POST", payload);
     if (r.status === "success" || r.status === "duplicate") {
       store.setItem("sid", payload.studentId); store.setItem("sname", payload.studentName);
+      store.setItem("lastStamps", String(r.stamps));
     }
     box.innerHTML = resultHtml(r);
     if (r.status === "success") $("comment").value = "";
@@ -306,11 +387,43 @@ function resultHtml(r) {
 /* ======================= 안내 화면 ======================= */
 function showHome() {
   $("goalText").textContent = GOAL;
-  $("rewardText").textContent = REWARD_PLACE;
+  $("rewardText").textContent = REWARD_PLACE + "에서 수령";
+  const nEx = BOOTHS.filter(b => b.exhibit).length;
+  $("tAll").textContent = BOOTHS.length + "개"; $("tEx").textContent = nEx + "개"; $("tAct").textContent = (BOOTHS.length - nEx) + "개";
+  const last = store.getItem("lastStamps");
+  $("myChip").textContent = last !== null ? `(${last}/${GOAL})` : "확인";
   $("capText").textContent = EXHIBIT_CAP;
+  if (!$("mySid").value) $("mySid").value = store.getItem("sid") || "";
+  if (!$("myName").value) $("myName").value = store.getItem("sname") || "";
   $("boothList").innerHTML = BOOTHS.map(b => `<li><span>${esc(b.name)}</span><span class="muted">${b.exhibit ? "전시 · " : ""}${esc(b.place)}</span></li>`).join("");
 }
-$("boothList").addEventListener("click", e => { const qs = e.target.dataset.qs; if (qs) { e.preventDefault(); go(qs); } });
+
+/* 내 스탬프 확인 */
+$("myCard").addEventListener("submit", async e => {
+  e.preventDefault();
+  const id = $("mySid").value.trim(), name = $("myName").value.replace(/\s+/g, ""), box = $("myResult"), btn = $("myBtn");
+  if (!/^\d{4}$/.test(id)) { box.innerHTML = `<div class="msg bad">학번은 숫자 4자리로 입력해 주세요.</div>`; return; }
+  btn.disabled = true; btn.textContent = "확인 중...";
+  try {
+    const r = await api("GET", { action: "my", id: id, name: name });
+    if (r.status === "success") {
+      store.setItem("sid", id); store.setItem("sname", name); store.setItem("lastStamps", String(r.stamps));
+      $("myChip").textContent = `(${r.stamps}/${GOAL})`;
+      const pct = Math.min(100, Math.round(r.stamps / GOAL * 100));
+      const tail = r.claimedAt ? `<b>상품 수령 완료</b> (${esc(r.claimedAt)})`
+        : r.completed ? `<b>완주 성공!</b><br>${esc(REWARD_PLACE)}에 이 화면을 보여 주세요.`
+        : `완주까지 인정 스탬프 ${GOAL - r.stamps}개 남았어요.`;
+      box.innerHTML = `<div class="msg ${r.completed ? "ok" : "warn"}">
+        <div class="stat"><div>참여한 부스<b>${r.visits}곳</b></div><div>인정 스탬프<b>${r.stamps} / ${GOAL}</b></div><div>전시 인정<b>${Math.min(r.exhibit, EXHIBIT_CAP)} / ${EXHIBIT_CAP}</b></div></div>
+        <div class="bar"><i style="width:${pct}%"></i></div>${tail}
+        <p style="margin:8px 0 0;font-size:13px">다녀온 부스: ${r.clubs.map(esc).join(" · ")}</p></div>`;
+    } else {
+      box.innerHTML = `<div class="msg ${r.status === "none" ? "warn" : "bad"}">${esc(r.message || "확인하지 못했어요.")}</div>`;
+    }
+  } catch (err) {
+    box.innerHTML = `<div class="msg bad">확인하지 못했어요. 인터넷 연결을 확인해 주세요.</div>`;
+  } finally { btn.disabled = false; btn.textContent = "내 스탬프 보기"; }
+});
 
 /* ======================= 담당자 화면 ======================= */
 let adminKey = "";
@@ -417,6 +530,68 @@ async function claimClick(action, studentId, btn) {
 }
 function alertBox(m) { $("results").insertAdjacentHTML("afterbegin", `<div class="msg bad">${esc(m || "오류")}</div>`); }
 
+/* ======================= 웹 안에서 QR 찍기 ======================= */
+// 휴대폰 카메라로 표찰 QR을 읽어 그 부스 화면으로 이동합니다. (HTTPS 주소에서만 카메라가 켜짐)
+let scanStream = null, scanTimer = null, detector = null;
+function loadJsQR() {
+  if (window.jsQR) return Promise.resolve();
+  return new Promise((ok, fail) => {
+    const s = document.createElement("script");
+    s.src = "./jsQR.js";  // jsQR 1.4.0 (Apache-2.0), 저장소에 함께 올림
+    s.onload = ok; s.onerror = fail; document.head.appendChild(s);
+  });
+}
+function boothFromText(text) {
+  try {
+    const u = new URL(text, location.href);
+    const code = (u.searchParams.get("b") || "").toUpperCase();
+    return byCode[code] ? code : "";
+  } catch (e) { return ""; }
+}
+async function openScanner() {
+  $("scanner").classList.remove("hidden");
+  $("scanMsg").textContent = "카메라를 켜는 중...";
+  try {
+    scanStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" }, audio: false });
+  } catch (e) {
+    $("scanMsg").textContent = "카메라를 켤 수 없어요. 카메라 권한을 허용하거나, 휴대폰 기본 카메라 앱으로 QR을 찍어 주세요.";
+    return;
+  }
+  const v = $("scanVideo");
+  v.srcObject = scanStream; await v.play().catch(() => {});
+  $("scanMsg").textContent = "부스 표찰의 QR코드를 네모 안에 맞춰 주세요.";
+  if ("BarcodeDetector" in window) { try { detector = new BarcodeDetector({ formats: ["qr_code"] }); } catch (e) { detector = null; } }
+  if (!detector) { try { await loadJsQR(); } catch (e) { $("scanMsg").textContent = "QR 읽기 도구를 불러오지 못했어요. 휴대폰 기본 카메라 앱으로 찍어 주세요."; return; } }
+  const c = document.createElement("canvas"), ctx = c.getContext("2d", { willReadFrequently: true });
+  const tick = async () => {
+    if (!scanStream) return;
+    if (v.readyState >= 2) {
+      let text = "";
+      if (detector) {
+        try { const r = await detector.detect(v); if (r.length) text = r[0].rawValue; } catch (e) {}
+      } else {
+        const w = 480, h = Math.round(w * v.videoHeight / v.videoWidth) || 480;
+        c.width = w; c.height = h; ctx.drawImage(v, 0, 0, w, h);
+        const r = window.jsQR(ctx.getImageData(0, 0, w, h).data, w, h);
+        if (r) text = r.data;
+      }
+      if (text) {
+        const code = boothFromText(text);
+        if (code) { closeScanner(); location.href = "./?b=" + code; return; }
+        $("scanMsg").textContent = "스탬프투어 부스 QR이 아니에요. 부스 표찰의 QR을 찍어 주세요.";
+      }
+    }
+    scanTimer = setTimeout(tick, 200);
+  };
+  tick();
+}
+function closeScanner() {
+  clearTimeout(scanTimer);
+  if (scanStream) scanStream.getTracks().forEach(tr => tr.stop());
+  scanStream = null;
+  $("scanner").classList.add("hidden");
+}
+
 /* ======================= 화면 전환 ======================= */
 function route() {
   const p = new URLSearchParams(currentQS);
@@ -428,6 +603,8 @@ function route() {
   if (mode === "admin") { $("adminView").classList.remove("hidden"); showAdmin(); }
   else if (byCode[code]) { $("stampView").classList.remove("hidden"); showStamp(code); }
   else { $("homeView").classList.remove("hidden"); showHome(); }
+  $("homeLink").classList.toggle("hidden", !(mode === "admin" || byCode[code]));
+  document.querySelector("header").classList.toggle("hidden", !(mode === "admin" || byCode[code]) && CONNECTED);
   window.scrollTo(0, 0);
 }
 // 설정 점검: SCRIPT_URL 이 비었거나 형식이 틀리면 화면 위에 알립니다.
